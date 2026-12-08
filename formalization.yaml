@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Recurrent sets of generalised Langton's ants can be horizontal strips"
+  description: "Lutfalla has conjectured that for every non-trivial generalised Langton's ant $w$ and for every initial configuration $C$, the set $\\Rec_{w,C}$ of cells that are visited infinitely often is empty or equal to $\\Z^2$. We exhibit initial configurations for which $\\Rec_{w,C}$ is a horizontal strip: $\\Z\\times\\{0,1,2,3\\}$ in the case of the ant $LLR$, and $\\Z\\times\\{1,2\\}$ in the case of the original ant $LR$. In both cases the ant oscillates between t"
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.DS", "cs.FL", "math.CO"]
+  msc2020: ["37B15", "68Q80"]
+
+sources:
+  - title: "Recurrent sets of generalised Langton's ants can be horizontal strips"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/lutfalla-2505-05426-c1"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/lutfalla-2505-05426-c1/blob/main/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "On the recurrent set of generalised Langton's ants"
+    authors: ["S\u00e9bastien Labb\u00e9", "Victor Lutfalla"]
+    id: "arxiv:2505.05426"
+    type: "paper"
+    location: "https://arxiv.org/abs/2505.05426"
+    relationship: "background"
+    note: "Poses Conjecture 1."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Mechanically verified with lake build and Comparator."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Verified against source paper and Lean specification."
+
+alignment:
+  namespace: "Lutfalla2505"
+  statements:
+    - source: "Poses Conjecture 1."
+      lean: "Lutfalla2505.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
