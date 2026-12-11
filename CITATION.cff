@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Recurrent sets of generalised Langton's ants can be horizontal strips"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Lutfalla has conjectured that for every non-trivial generalised Langton's ant w and for every initial configuration C, the set _w,C of cells that are visited infinitely often is empty or equal to ^2. We exhibit initial configurations for which _w,C is a horizontal strip: ×\\0,1,2,3\\ in the case of the ant LLR, and ×\\1,2\\ in the case of the original ant LR. In both cases the ant oscillates between t"
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/lutfalla-2505-05426-c1"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "On the recurrent set of generalised Langton's ants"
+    identifiers:
+      - type: other
+        value: "arXiv:2505.05426"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2505.05426"
