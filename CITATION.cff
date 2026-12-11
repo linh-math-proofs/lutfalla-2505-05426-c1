@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Recurrent sets of generalised Langton's ants can be horizontal strips"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -17,7 +18,11 @@ keywords:
   - "formal verification"
 references:
   - type: article
-    title: "On the recurrent set of generalised Langton's ants"
+    title: "Sideways on the highways"
+    authors:
+      - given-names: "Victor"
+        family-names: "Lutfalla"
+    year: 2025
     identifiers:
       - type: other
         value: "arXiv:2505.05426"
