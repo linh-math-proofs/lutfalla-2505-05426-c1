@@ -2,6 +2,7 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24962953](https://doi.org/10.5281/zenodo.24962953)
 - **Source problem:** [arXiv:2505.05426](https://arxiv.org/abs/2505.05426)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `Lutfalla2505.main_target`
 - **Exported answer/definition(s):** `Lutfalla2505.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -211,10 +212,30 @@ end
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `Lutfalla2505.Turn` | Turn alphabet {L, R} (Turn.L = false, Turn.R = true) |
+| `Lutfalla2505.Dir` | Cardinal ant directions Q = {north, east, south, west} encoded as Fin 4 |
+| `Lutfalla2505.IsNonTrivial` | Non-trivial rule word w containing both L and R |
+| `Lutfalla2505.AntConfig` | Ant configuration C = (c, (i, j), q) on Z^2 |
+| `Lutfalla2505.step` | Single transition step T_w of the generalised ant with rule word w |
+| `Lutfalla2505.orbit` | n-fold iterate T_w^n(C) of the ant transition |
+| `Lutfalla2505.recurrentSet` | Recurrent set Rec_{w,C} ⊆ Z^2 of cells visited infinitely often along the orbit |
+| `Lutfalla2505.RecurrentDichotomyConjecture` | Conjecture 1 of arXiv:2505.05426v1: for all non-trivial w and all C, Rec_{w,C} = ∅ or Rec_{w,C} = Z^2 |
+| `Lutfalla2505.LLR.Cstar` | Explicit initial configuration C^* for w = LLR (Section 2) |
+| `Lutfalla2505.LLR.CCg` | Checkpoint configuration C_m with m left and m + 1 right period-8 bulk blocks (Section 2) |
+| `Lutfalla2505.LLR.rule_right` | Shift rule (Lemma 5) iterating an outward/inward sweep across k right bulk blocks |
+| `Lutfalla2505.LLR.rule_left` | Shift rule (Lemma 5) iterating an outward/inward sweep across k left bulk blocks |
+| `Lutfalla2505.LLR.reach_all` | Proposition 4: orbit from C^* reaches every checkpoint C_m while staying inside Z x {0, 1, 2, 3} |
+| `Lutfalla2505.main_target` | Theorem 1: negative resolution of Conjecture 1 (¬ RecurrentDichotomyConjecture with answer := false) |
+
+- **Formalized scope:** Proves ¬ RecurrentDichotomyConjecture (with answer := false), showing that for the non-trivial generalised ant w = LLR and the explicit configuration Cstar, the ant never leaves the four-row horizontal strip Z x {0, 1, 2, 3} and visits (0, 0) infinitely often, so (0, 0) ∈ recurrentSet LLR Cstar and (0, -1) ∉ recurrentSet LLR Cstar. Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+- **Mechanization boundary:** Theorem 1 (refutation of Conjecture 1 by the ant w = LLR from C^*: the ant remains in Z x {0, 1, 2, 3} forever and visits (0, 0) infinitely often, proved via Proposition 4 and Lemma 5) is fully mechanized in Lean 4 using only standard axioms (Defs.lean, AntCore.lean, Solution.lean). Theorem 2 (the full equality Rec_{LLR,C^*} = Z x {0, 1, 2, 3} via the parity lemma) and Theorem 3 (the classical Langton's ant w = LR counterexample with Rec_{LR,D^*} = Z x {1, 2}) are proved in the Research Note and are not formalized in Lean.
+- **Statement divergences from source paper:** None; formalizes verbatim Conjecture 1 of Victor Lutfalla (arXiv:2505.05426v1, Section 5, p. 9) and refutes it via Theorem 1 (w = LLR from C^*).
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines generalised Langton's ant configurations, step/orbit dynamics, recurrentSet, and RecurrentDichotomyConjecture (matching Challenge.lean). AntCore.lean models the LLR ant confined to the four-row strip Z x {0, 1, 2, 3} as an ant-centric column-zipper machine, proves the finite-window transfer lemma frun_reach, and proves the shift rules rule_right and rule_left for iterating sweeps symbolically k times. Solution.lean defines Cstar and the checkpoints CCg m, verifies the 353-step initial run (ini1-ini3) and the 17-segment induction step C_m -> C_{m+1} (9 finite kernel evaluations and 8 shift-rule sweeps) via decide +kernel, deduces inStrip_all and origin_recurrent, and concludes ¬ RecurrentDichotomyConjecture (Lutfalla2505.main_target with answer := false).
 
 Total Lean source: **4 modules** (**1,103 lines**).
 
@@ -229,6 +250,7 @@ Total Lean source: **4 modules** (**1,103 lines**).
 
 - **Static forbidden-token scan:** `files=4 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (Python 3 standard library only) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 

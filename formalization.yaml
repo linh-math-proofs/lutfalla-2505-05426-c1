@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Recurrent sets of generalised Langton's ants can be horizontal strips"
-  description: "Lutfalla has conjectured that for every non-trivial generalised Langton's ant $w$ and for every initial configuration $C$, the set $\\Rec_{w,C}$ of cells that are visited infinitely often is empty or equal to $\\Z^2$. We exhibit initial configurations for which $\\Rec_{w,C}$ is a horizontal strip: $\\Z\\times\\{0,1,2,3\\}$ in the case of the ant $LLR$, and $\\Z\\times\\{1,2\\}$ in the case of the original ant $LR$. In both cases the ant oscillates between t"
+  description: "Lutfalla has conjectured that for every non-trivial generalised Langton's ant w and for every initial configuration C, the set Rec(w, C) of cells that are visited infinitely often is empty or equal to Z^2. We exhibit initial configurations for which Rec(w, C) is a horizontal strip: the four rows y = 0, 1, 2, 3 in the case of the ant LLR, and the two rows y = 1, 2 in the case of the original ant LR. In both cases the ant oscillates between two receding frontiers and the proof proceeds by induction on the oscillation period, resting on a finite number of explicit finite calculations. In addition to the self-contained proof in the note, the refutation of the conjecture by the ant LLR (from the stated configuration it never leaves four rows and returns to the cell (0, 0) infinitely often) is machine-checked in Lean 4 using only standard axioms; the determination of the full recurrent set for LLR and the result for LR are proved in the note and are not part of the formalization."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -22,21 +22,22 @@ sources:
     type: "original-proof"
     location: "https://github.com/linh-math-proofs/lutfalla-2505-05426-c1/blob/main/NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    note: "Accompanying self-contained mathematical note NOTE.pdf at repository root."
     license: "Apache-2.0"
-  - title: "On the recurrent set of generalised Langton's ants"
-    authors: ["S\u00e9bastien Labb\u00e9", "Victor Lutfalla"]
+  - title: "Sideways on the highways"
+    authors:
+      - "Victor Lutfalla"
     id: "arxiv:2505.05426"
     type: "paper"
     location: "https://arxiv.org/abs/2505.05426"
     relationship: "background"
-    note: "Poses Conjecture 1."
+    note: "Conjecture 1 (Section 5, p. 9) of arXiv:2505.05426v1 conjectures that for any non-trivial generalised Langton's ant w and any initial configuration C, the recurrent set Rec_{w,C} ⊆ Z^2 of cells visited infinitely often is either empty or all of Z^2. Answered in the negative."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  scope: "Proves ¬ RecurrentDichotomyConjecture (with answer := false), showing that for the non-trivial generalised ant w = LLR and the explicit configuration Cstar, the ant never leaves the four-row horizontal strip Z x {0, 1, 2, 3} and visits (0, 0) infinitely often, so (0, 0) ∈ recurrentSet LLR Cstar and (0, -1) ∉ recurrentSet LLR Cstar. Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,34 +49,34 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build and Comparator."
+  notes: "The proof search, computational verification, Lean 4 formalization, and exposition were developed with assistance from Google Gemini 4 (Carbon, Neon) and Anthropic Claude (Fable 5.2, Opus 5.5). The archived Lean proof of ¬ RecurrentDichotomyConjecture was independently checked with lake build, leanchecker, and Comparator (--paranoid) using only standard axioms."
 
 fidelity:
-  divergences: "None."
+  divergences: "None; formalizes verbatim Conjecture 1 of Victor Lutfalla (arXiv:2505.05426v1, Section 5, p. 9) and refutes it via Theorem 1 (w = LLR from C^*)."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Verified against source paper and Lean specification."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "Lutfalla2505"
   statements:
-    - source: "Poses Conjecture 1."
+    - source: "Recurrent sets of generalised Langton's ants can be horizontal strips"
       lean: "Lutfalla2505.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution.lean."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

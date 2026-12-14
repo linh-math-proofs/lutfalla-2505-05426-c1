@@ -7,15 +7,25 @@ authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "Lutfalla has conjectured that for every non-trivial generalised Langton's ant w and for every initial configuration C, the set _w,C of cells that are visited infinitely often is empty or equal to ^2. We exhibit initial configurations for which _w,C is a horizontal strip: ×\\0,1,2,3\\ in the case of the ant LLR, and ×\\1,2\\ in the case of the original ant LR. In both cases the ant oscillates between t"
+abstract: "Lutfalla has conjectured that for every non-trivial generalised Langton's ant w and for every initial configuration C, the set Rec(w, C) of cells that are visited infinitely often is empty or equal to Z^2. We exhibit initial configurations for which Rec(w, C) is a horizontal strip: the four rows y = 0, 1, 2, 3 in the case of the ant LLR, and the two rows y = 1, 2 in the case of the original ant LR. In both cases the ant oscillates between two receding frontiers and the proof proceeds by induction on the oscillation period, resting on a finite number of explicit finite calculations. In addition to the self-contained proof in the note, the refutation of the conjecture by the ant LLR (from the stated configuration it never leaves four rows and returns to the cell (0, 0) infinitely often) is machine-checked in Lean 4 using only standard axioms; the determination of the full recurrent set for LLR and the result for LR are proved in the note and are not part of the formalization."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/lutfalla-2505-05426-c1"
-date-released: "2026-12-11"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.24962953"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24962953"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
   - "Lean 4"
   - "Mathlib"
   - "formal verification"
+  - "generalised Langton's ant"
+  - "cellular automata"
+  - "recurrent sets"
+  - "horizontal strips"
+  - "Langton's ant"
 references:
   - type: article
     title: "Sideways on the highways"

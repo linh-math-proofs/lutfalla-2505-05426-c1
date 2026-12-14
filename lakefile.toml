@@ -1,4 +1,4 @@
-name = "attempt_ws"
+name = "proof_ws"
 version = "0.1.0"
 defaultTargets = ["Defs", "AntCore", "Solution"]
 
